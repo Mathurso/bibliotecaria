@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book In - Bibliotecário</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos mantidos em inglês (boas práticas) */
+        :root {
+            --primary-color: #5a8f7b;
+            --secondary-color: #d3a683;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --danger-color: #d9534f;
+            --success-color: #5cb85c;
+            --info-color: #5bc0de;
+            --code-brown: #5a3e2b;
+            --code-beige: #e5d5c6;
+            --code-light-beige: #f9f5f0;
+            --code-red: #c94c4c;
+            --code-dark-green: #2e7d32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            height: 70px;
+            box-sizing: border-box;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-container nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-container nav ul li {
+            margin: 0 1rem;
+        }
+
+        .nav-container nav ul li a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-container nav ul li a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .search-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+            margin-right: 1.5rem;
+        }
+
+        .search-bar {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            width: 200px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .profile-icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background-color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Conteúdo Principal */
+        main, .section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 70px; /* Para compensar o header fixo */
+        }
+
+        h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        /* Widgets do Painel */
+        .dashboard-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .widget {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .widget:hover {
+            transform: translateY(-5px);
+        }
+
+        .widget i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .widget h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .widget p {
+            margin: 1rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .widget button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .widget button:hover {
+            background-color: #4a7768;
+        }
+
+        .search-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 0 0 auto;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #search-input {
+            padding: 10px 15px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: #c94c4c;
+            width: 250px;
+        }
+
+        #search-button {
+            background-color: #c94c4c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        #search-button:hover {
+            background-color: #a83c3c;
+        }
+
+        #results {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .book-result {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .book-result:hover {
+            background-color: #f9f5f0;
+        }
+
+        .book-result-title {
+            font-weight: bold;
+        }
+
+        .book-result-author {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        /* Grid de Livros */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .book-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-cover {
+            height: 180px;
+            background-color: #f0e6d2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-info {
+            padding: 1rem;
+        }
+
+        .book-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .book-info p {
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .book-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 1rem 1rem;
+        }
+
+        .book-actions button {
+            padding: 0.5rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: opacity 0.3s;
+        }
+
+        .edit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .book-actions button:hover {
+            opacity: 0.9;
+        }
+
+        /* Loan List */
+        .loan-list {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .loan-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .loan-item:last-child {
+            border-bottom: none;
+        }
+
+        .loan-info {
+            flex: 1;
+        }
+
+        .loan-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .loan-actions button {
+            padding: 0.5rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .details-btn {
+            background-color: var(--info-color);
+            color: white;
+        }
+
+        .confirm-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        /* Generated Codes Section - Novo Estilo */
+        .generated-codes-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .generated-codes-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--code-brown);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .generated-codes {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .code-card {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--code-beige);
+            background-color: var(--code-light-beige);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            gap: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            width: 100%;
+            min-width: 0;
+        }
+
+        .code-card img {
+            width: 80px;
+            height: 106px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .code-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .code-info p {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #000;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .code-info .author {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1A1A1A;
+            margin-top: -6px;
+        }
+
+        .code-details {
+            min-width: 160px;
+            text-align: right;
+            color: #1A1A1A;
+            font-size: 1.125rem;
+            font-weight: 400;
+        }
+
+        .code-details p {
+            margin: 6px 0;
+        }
+
+        .code-details span {
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .code-status-pending span {
+            color: var(--code-red);
+        }
+
+        .code-status-available span {
+            color: var(--code-dark-green);
+        }
+
+        .code-confirm-btn {
+            background-color: #5a8f7b;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .code-confirm-btn:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .code-confirm-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .close-button:hover {
+            color: var(--danger-color);
+        }
+
+        /* Formulários */
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Estilo para upload de imagens */
+        input[type="file"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        #image-preview, #edit-image-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #preview-image, #edit-preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        form button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        form button[type="submit"]:hover {
+            background-color: #4a7768;
+        }
+
+        .catalog-management {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .catalog-management:hover {
+            background-color: #4a7768;
+        }
+        #botao{
+            width: 270px;
+            height: 50px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-container {
+                margin: 1rem 0;
+            }
+            
+            .search-profile {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            .code-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+
+            .code-info {
+                width: 100%;
+                margin: 1rem 0;
+            }
+
+            .code-details {
+                text-align: left;
+                width: 100%;
+            }
+
+            .code-confirm-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book In</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="Book In.png" alt="Logo" id="logo"></div>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" class="nav-link">Catálogo</a></li>
+                    <li><a href="#catalog-management" class="nav-link">Códigos</a></li>
+                    <li><a href="#loans" class="nav-link">Empréstimos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="search-profile">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Digite o título, autor ou gênero..."> 
+                <button id="search-button">Pesquisar</button>
+                
+                <div id="results"></div>
+            </div>
+            <div class="icon profile-icon"><i class="fas fa-user-tie"></i></div>
+        </div>
+    </header>
+
+    <main id="dashboard">
+        <section class="dashboard-section">
+            <h2>Painel de Controle</h2>
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <i class="fas fa-book fa-2x"></i>
+                    <h3>Catálogo</h3>
+                    <p id="available-count"></p>
+                    <button onclick="location.href='#catalog-management'">Catálogo</button>
+                </div>
+                <div class="widget">
+                    <i class="fas fa-plus-circle fa-2x"></i>
+                    <h3>Códigos</h3>
+                    <button onclick="location.href='#codes'">Gerenciar códigos</button>
+                </div>
+                <div class="widget">
+                    <i class="fas fa-exchange-alt fa-2x"></i>
+                    <h3>Empréstimos</h3>
+                    <p id="active-loans"></p>
+                    <button onclick="location.href='#loans'">Gerenciar Empréstimos</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="catalog-management" class="section">
+        <h2>Catálogo</h2>
+        <div class="books-grid" id="librarian-catalog">
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="img.jpg" alt="livro da capa">
+                </div>
+                <div class="book-info">
+                    <h3>Extraordinário</h3>
+                    <p>Autor: R.J Palacio</p>
+                    <p>Ano: 2013</p>
+                    <p>Gênero: Romance</p>
+                </div>
+                <div class="book-actions">
+                    <button class="edit-btn" onclick="openEditBookForm(1)"><i class="fas fa-edit"></i> Editar</button>
+                    <button class="delete-btn" onclick="deleteBook(1)"><i class="fas fa-trash"></i> Excluir</button>
+                </div>
+            </div>
+            </div>
+        <button class="catalog-management" id="botao" onclick="openAddBookForm()">+ Adicionar novo livro</button>
+    </section>
+
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeAddBookForm()">&times;</span>
+            <h2>Adicionar Novo Livro</h2>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="title">Título:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Autor:</label>
+                    <input type="text" id="author" name="author" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">Ano de Publicação:</label>
+                    <input type="number" id="year" name="year" min="1000" max="2099" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descrição:</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genre">Gênero:</label>
+                    <select id="genre" name="genre" required>
+                        <option value="">Selecione um gênero</option>
+                        <option value="fantasia">Fantasia</option>
+                        <option value="misterio">Mistério</option>
+                        <option value="romance">Romance</option>
+                        <option value="ficcao">Ficção Científica</option>
+                        <option value="biografia">Biografia</option>
+                        <option value="historia">História</option>
+                        <option value="autoajuda">Autoajuda</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cover-image">Capa do Livro:</label>
+                    <input type="file" id="cover-image" name="cover-image" accept="image/*">
+                    <div id="image-preview" style="margin-top: 10px; display: none;">
+                        <img id="preview-image" src="#" alt="Pré-visualização da capa" style="max-width: 200px; max-height: 200px;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantidade:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                
+                <button type="submit"><i class="fas fa-save"></i> Salvar Livro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="editBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeEditBookForm()">&times;</span>
+            <h2>Editar Livro</h2>
+            <form id="editBookForm">
+                <input type="hidden" id="edit-id" name="id">
+                
+                <div class="form-group">
+                    <label for="edit-title">Título:</label>
+                    <input type="text" id="edit-title" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-author">Autor:</label>
+                    <input type="text" id="edit-author" name="author" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-year">Ano de Publicação:</label>
+                    <input type="number" id="edit-year" name="year" min="1000" max="2099" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-description">Descrição:</label>
+                    <textarea id="edit-description" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-genre">Gênero:</label>
+                    <select id="edit-genre" name="genre" required>
+                        <option value="">Selecione um gênero</option>
+                        <option value="fantasia">Fantasia</option>
+                        <option value="misterio">Mistério</option>
+                        <option value="romance">Romance</option>
+                        <option value="ficcao">Ficção Científica</option>
+                        <option value="biografia">Biografia</option>
+                        <option value="historia">História</option>
+                        <option value="autoajuda">Autoajuda</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-cover-image">Capa do Livro:</label>
+                    <input type="file" id="edit-cover-image" name="cover-image" accept="image/*">
+                    <div id="edit-image-preview" style="margin-top: 10px; display: none;">
+                        <img id="edit-preview-image" src="#" alt="Pré-visualização da capa" style="max-width: 200px; max-height: 200px;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-quantity">Quantidade:</label>
+                    <input type="number" id="edit-quantity" name="quantity" min="1" value="1" required>
+                </div>
+                
+                <button type="submit"><i class="fas fa-save"></i> Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <section id="codes" class="section">
+        <div class="generated-codes-container">
+            <h2 class="generated-codes-title">Códigos Gerados</h2>
+            <div class="generated-codes" id="generated-codes-list">
+                <div class="code-card">
+                    <img src="img.jpg" alt="Capa do livro Extraordinário">
+                    <div class="code-info">
+                        <p>Extraordinário</p>
+                        <p class="author">R.J Palacio</p>
+                    </div>
+                    <div class="code-details code-status-pending">
+                        <p>Código: <span>15838</span></p>
+                        <p>Aluno: <span>33333</span></p>
+                    </div>
+                    <button class="code-confirm-btn" onclick="confirmCode('15838')">Confirmar</button>
+                </div>
+                
+                <div class="code-card">
+                    <img src="img.jpg" alt="Capa do livro Extraordinário">
+                    <div class="code-info">
+                        <p>Extraordinário</p>
+                        <p class="author">R.J Palacio</p>
+                    </div>
+                    <div class="code-details code-status-available">
+                        <p>Código: <span>15879</span></p>
+                        <p>Aluno: <span>11234</span></p>
+                    </div>
+                    <button class="code-confirm-btn" onclick="confirmCode('15879')">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="loans" class="section">
+        <h2 class="generated-codes-title">Empréstimos</h2>
+            <div class="generated-codes" id="generated-codes-list">
+                <div class="code-card">
+                    <img src="img.jpg" alt="Capa do livro Extraordinário">
+                    <div class="code-info">
+                        <p>Extraordinário</p>
+                        <p class="author">R.J Palacio</p>
+                    </div>
+                    <div class="code-details code-status-pending">
+                        <p>Código: <span>15838</span></p>
+                        <p>Data: <span>24/02</span></p>
+                        <p>Multa: <span>R$ 1,00</span></p>
+                    </div>
+                    <button class="code-confirm-btn" onclick="confirmCode('15838')">Recebido</button>
+                </div>
+                
+                <div class="code-card">
+                    <img src="img.jpg" alt="Capa do livro Extraordinário">
+                    <div class="code-info">
+                        <p>Extraordinário</p>
+                        <p class="author">R.J Palacio</p>
+                    </div>
+                    <div class="code-details code-status-available">
+                        <p>Código: <span>15879</span></p>
+                        <p>Data: <span> 26/02</span></p>
+                    </div>
+                    <button class="code-confirm-btn" onclick="confirmCode('15879')">Recebido</button>
+                </div>
+            </div>
+    </section>
+
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-button" onclick="closeConfirmModal()">×</span>
+            <h2 id="confirm-title">Confirmar Exclusão</h2>
+            <p id="confirm-message">Tem certeza que deseja excluir este livro?</p>
+            <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+                <button onclick="closeConfirmModal()" style="background-color: #ccc; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">Cancelar</button>
+                <button onclick="confirmAction()" style="background-color: var(--danger-color); color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados iniciais
+        const initialBooks = [
+            {
+                id: 1,
+                title: "Extraordinário",
+                author: "R.J Palacio",
+                year: 2013,
+                description: "A história de um menino que nasce com uma doença generativa rara chamada Treacher Collins.",
+                genre: "romance",
+                quantity: 3,
+                cover: "img.jpg"
+            },
+            {
+                id: 2,
+                title: "Coraline",
+                author: "Neil Gaiman",
+                year: 2002,
+                description: "A história de uma menina que se muda para um novo apartamento e descobre uma pequena porta que a leva a um mundo alternativo.",
+                genre: "fantasia",
+                quantity: 1,
+                cover: "livroo.jpg"
+            },
+            {
+                id: 3,
+                title: "Sherlock Holmes: Um Estudo em Vermelho",
+                author: "Arthur Conan Doyle",
+                year: 1887,
+                description: "A primeira história a apresentar o personagem de Sherlock Holmes.",
+                genre: "misterio",
+                quantity: 1,
+                cover: "livro2.jpg"
+            },
+            {
+                id: 4,
+                title: "Os Miseráveis",
+                author: "Victor Hugo",
+                year: 1862,
+                description: "Acompanha a vida e as interações de vários personagens, particularmente as lutas do ex-presidiário Jean Valjean.",
+                genre: "historia",
+                quantity: 1,
+                cover: "livro3.jpg"
+            },
+            {
+                id: 5,
+                title: "As Crônicas de Nárnia",
+                author: "C. S. Lewis",
+                year: 1950,
+                description: "Uma série de sete romances de alta fantasia.",
+                genre: "fantasia",
+                quantity: 1,
+                cover: "livro4.jpg"
+            },
+            {
+                id: 6,
+                title: "Duna",
+                author: "Frank Herbert",
+                year: 1965,
+                description: "Acompanha o jovem nobre Paul Atreides através da adversidade até seu destino como um líder messiânico no árido planeta deserto de Arrakis.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "livros/duna.jpg"
+            },
+            {
+                id: 7,
+                title: "1984",
+                author: "George Orwell",
+                year: 1949,
+                description: "Baseado em uma visão distópica do futuro, onde a liberdade do indivíduo é subjugada à conformidade da sociedade.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "livros/1984.jpg"
+            },
+            {
+                id: 8,
+                title: "O Senhor dos Anéis: A Sociedade do Anel",
+                author: "J.R.R. Tolkien",
+                year: 1954,
+                description: "O primeiro volume de O Senhor dos Anéis.",
+                genre: "fantasia",
+                quantity: 1,
+                cover: "https://br.web.img3.acsta.net/medias/nmedia/18/92/91/32/20224832.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            },
+            {
+                id: 9,
+                title: "O Guia do Mochileiro das Galáxias",
+                author: "Douglas Adams",
+                year: 1979,
+                description: "Arthur Dent tem sua casa e seu planeta destruídos no mesmo dia e sai pela galáxia com seu amigo Ford.",
+                genre: "ficcao",
+                quantity: 1,
+                cover: "https://m.media-amazon.com/images/I/81MandRgHRL._UF1000,1000_QL80_.jpg"
+            }
+
+        ];
+
+        const searchBooks = [
+            { title: "O pequeno príncipe", author: "Antoine de Saint-Exupéry", available: true },
+            { title: "Extraordinário", author: "R.J Palacio", available: true },
+            { title: "Biblioteca da meia-noite", author: "Matt Haig", available: false },
+            { title: "A menina que roubava livros", author: "Markus Zusak", available: true },
+            { title: "Bilneiro sobre os traseiros", author: "INVERNO DE 1999", available: false }
+        ];
+
+        // Variáveis globais
+        let books = [...initialBooks]; // Cria uma cópia dos livros iniciais
+        let currentBookId = null;
+        let currentAction = null;
+
+        // Funções para abrir/fechar modais
+        function openAddBookForm() {
+            document.getElementById('addBookModal').style.display = 'flex';
+        }
+
+        function closeAddBookForm() {
+            document.getElementById('addBookModal').style.display = 'none';
+            document.getElementById('addBookForm').reset();
+            document.getElementById('image-preview').style.display = 'none';
+        }
+
+        function openEditBookForm(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                document.getElementById('edit-id').value = book.id;
+                document.getElementById('edit-title').value = book.title;
+                document.getElementById('edit-author').value = book.author;
+                document.getElementById('edit-year').value = book.year;
+                document.getElementById('edit-description').value = book.description;
+                document.getElementById('edit-genre').value = book.genre;
+                document.getElementById('edit-quantity').value = book.quantity;
+                
+                // Mostrar a imagem atual
+                const editPreview = document.getElementById('edit-image-preview');
+                const editImage = document.getElementById('edit-preview-image');
+                if (book.cover) {
+                    editImage.src = book.cover;
+                    editPreview.style.display = 'block';
+                } else {
+                    editPreview.style.display = 'none';
+                }
+                
+                document.getElementById('editBookModal').style.display = 'flex';
+            }
+        }
+
+        function closeEditBookForm() {
+            document.getElementById('editBookModal').style.display = 'none';
+            document.getElementById('editBookForm').reset();
+            document.getElementById('edit-image-preview').style.display = 'none';
+        }
+
+        function openLoanDetails(loanId) {
+            // Simulação de dados do empréstimo
+            const loanDetails = `
+                <p><strong>Livro:</strong> Extraordinário</p>
+                <p><strong>Usuário:</strong> R.J Palacio</p>
+                <p><strong>Data de Empréstimo:</strong> 10/06/2023</p>
+                <p><strong>Data de Devolução:</strong> 20/06/2023</p>
+                <p><strong>Status:</strong> Em andamento</p>
+                <div style="margin-top: 1rem;">
+                    <button onclick="returnBook(${loanId})" style="background-color: var(--success-color); color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">Registrar Devolução</button>
+                </div>
+            `;
+            
+            document.getElementById('loan-details-info').innerHTML = loanDetails;
+            document.getElementById('loanDetailsModal').style.display = 'flex';
+        }
+
+        function closeLoanDetails() {
+            document.getElementById('loanDetailsModal').style.display = 'none';
+        }
+
+        function openConfirmModal(title, message, action) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            currentAction = action;
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            currentAction = null;
+        }
+
+        // Função para pré-visualização de imagens
+        function handleImagePreview(inputId, previewId, imageId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            const image = document.getElementById(imageId);
+            
+            if (input && preview && image) {
+                input.addEventListener('change', function() {
+                    const file = this.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        
+                        reader.addEventListener('load', function() {
+                            image.src = this.result;
+                            preview.style.display = 'block';
+                        });
+                        
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+
+        // Funções para manipulação de livros
+        function deleteBook(bookId) {
+            openConfirmModal(
+                "Confirmar Exclusão", 
+                "Tem certeza que deseja excluir este livro?", 
+                () => {
+                    books = books.filter(b => b.id !== bookId);
+                    renderBooks();
+                    closeConfirmModal();
+                }
+            );
+        }
+
+        function returnBook(loanId) {
+            alert(`Empréstimo ${loanId} devolvido com sucesso!`);
+            closeLoanDetails();
+        }
+
+        // Funções para renderização
+        function renderBooks() {
+            const booksGrid = document.getElementById('librarian-catalog');
+            booksGrid.innerHTML = '';
+            
+            books.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover">
+                        <img src="${book.cover}" alt="${book.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="book-info">
+                        <h3>${book.title}</h3>
+                        <p>Autor: ${book.author}</p>
+                        <p>Ano: ${book.year}</p>
+                        <p>Gênero: ${book.genre.charAt(0).toUpperCase() + book.genre.slice(1)}</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="edit-btn" onclick="openEditBookForm(${book.id})"><i class="fas fa-edit"></i> Editar</button>
+                        <button class="delete-btn" onclick="deleteBook(${book.id})"><i class="fas fa-trash"></i> Excluir</button>
+                    </div>
+                `;
+                
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        // Funções gerais
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        function confirmAction() {
+            if (currentAction) {
+                currentAction();
+            }
+            closeConfirmModal();
+        }
+
+        function confirmCode(code) {
+            alert(`Código ${code} confirmado com sucesso!`);
+            // Aqui você pode adicionar a lógica para atualizar o status do código
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar pré-visualização para adição e edição
+            handleImagePreview('cover-image', 'image-preview', 'preview-image');
+            handleImagePreview('edit-cover-image', 'edit-image-preview', 'edit-preview-image');
+            
+            // Renderizar livros iniciais
+            renderBooks();
+            
+            // Configurar o formulário de adição
+            document.getElementById('addBookForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const coverImage = document.getElementById('cover-image').files[0];
+                let imageUrl = 'default-book-cover.jpg'; // Imagem padrão
+                
+                if (coverImage) {
+                    imageUrl = URL.createObjectURL(coverImage);
+                }
+                
+                const newBook = {
+                    id: books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1,
+                    title: document.getElementById('title').value,
+                    author: document.getElementById('author').value,
+                    year: parseInt(document.getElementById('year').value),
+                    description: document.getElementById('description').value,
+                    genre: document.getElementById('genre').value,
+                    quantity: parseInt(document.getElementById('quantity').value),
+                    cover: imageUrl
+                };
+                
+                books.push(newBook);
+                renderBooks();
+                closeAddBookForm();
+                alert('Livro adicionado com sucesso!');
+            });
+            
+            // Configurar o formulário de edição
+            document.getElementById('editBookForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const bookId = parseInt(document.getElementById('edit-id').value);
+                const bookIndex = books.findIndex(b => b.id === bookId);
+                const editCoverImage = document.getElementById('edit-cover-image').files[0];
+                
+                if (bookIndex !== -1) {
+                    let imageUrl = books[bookIndex].cover; // Mantém a imagem atual se não for alterada
+                    
+                    if (editCoverImage) {
+                        imageUrl = URL.createObjectURL(editCoverImage);
+                    }
+                    
+                    books[bookIndex] = {
+                        id: bookId,
+                        title: document.getElementById('edit-title').value,
+                        author: document.getElementById('edit-author').value,
+                        year: parseInt(document.getElementById('edit-year').value),
+                        description: document.getElementById('edit-description').value,
+                        genre: document.getElementById('edit-genre').value,
+                        quantity: parseInt(document.getElementById('edit-quantity').value),
+                        cover: imageUrl
+                    };
+                    
+                    renderBooks();
+                    closeEditBookForm();
+                    alert('Livro atualizado com sucesso!');
+                }
+            });
+            
+            // Navegação
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+            
+            // Sistema de busca
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const resultsDiv = document.getElementById('results');
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                resultsDiv.innerHTML = '';
+                
+                if (!searchTerm.trim()) {
+                    resultsDiv.innerHTML = '<p>Por favor, digite algo para pesquisar.</p>';
+                    resultsDiv.style.display = 'block';
+                    return;
+                }
+                
+                const filteredBooks = searchBooks.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) || 
+                    book.author.toLowerCase().includes(searchTerm)
+                );
+                
+                if (filteredBooks.length === 0) {
+                    resultsDiv.innerHTML = '<p>Nenhum livro encontrado. Tente outro termo.</p>';
+                    resultsDiv.style.display = 'block';
+                    return;
+                }
+                
+                filteredBooks.forEach(book => {
+                    const bookElement = document.createElement('div');
+                    bookElement.className = 'book-result';
+                    bookElement.innerHTML = `
+                        <div class="book-result-title">${book.title}</div>
+                        <div class="book-result-author">${book.author}</div>
+                        <div class="${book.available ? 'available' : 'unavailable'}">
+                            ${book.available ? 'Disponível' : 'Indisponível'}
+                        </div>
+                    `;
+                    resultsDiv.appendChild(bookElement);
+                });
+                
+                resultsDiv.style.display = 'block';
+            }
+            
+            // Fecha resultados ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-container')) {
+                    resultsDiv.style.display = 'none';
+                }
+            });
+            
+            // Event listeners para busca
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+        (function(d){
+            var s = d.createElement("script");
+            s.setAttribute("data-account", "INSIRA_SEU_CÓDIGO_USERWAY_AQUI"); //exemplo para aplicações maiores
+            s.setAttribute("src", "https://cdn.userway.org/widget.js");
+            (d.body || d.head).appendChild(s);
+        })(document);
+    </script>
+</body>
+</html>
